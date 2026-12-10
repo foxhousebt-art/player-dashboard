@@ -35,5 +35,28 @@
     "PS4Device": false,
     "MacDevice": false,
     "iPhone15Plus": false
-  }
+  },
+  "updatedOn": "2026-12-10",
+  "git": {
+    "branch": "dev/player-v3.1",
+    "legacyMainUnchanged": true,
+    "codePublished": true
+  },
+  "implementation": {
+    "core": "first_implementation_committed",
+    "storage": "local_only_committed",
+    "desktop": "prototype_committed",
+    "mobile": "four_tabs_prototype_committed",
+    "ps4": "unverified_prototype_committed",
+    "tests": "added_not_executed_in_GitHub",
+    "approvedImages": "not_yet_embedded_in_GitHub_branch_temporary_svg_art_only"
+  },
+  "nextChecks": [
+    "execute Node tests from this branch",
+    "integrate original approved reference images",
+    "build authenticated independent Apps Script/Google Sheets bridge",
+    "complete course and Jarvis verified manifests",
+    "pixel review against approved visuals",
+    "physical PS4/iPhone/Mac testing"
+  ]
 }
