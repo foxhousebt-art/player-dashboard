@@ -23,6 +23,8 @@ assert.equal(p.xp.programming,40);
 assert.equal(Core.finance(state,day).spent,37);
 state.learningCatalog=[{catalogId:"P1",subject:"programming",title:"Python",weight:5,catalogVersion:"1"},{catalogId:"P2",subject:"programming",title:"Projet",weight:95,catalogVersion:"1"}];
 state.learningProgress=[{eventId:"E1",catalogId:"P1",status:"validated"},{eventId:"E1",catalogId:"P1",status:"validated"}];
+assert.equal(Core.course("programming",state).percent,null); // partial or unverified curricula must not show a percentage
+state.curriculumManifests.programming={status:"validated",version:"1",totalWeight:100};
 assert.equal(Core.course("programming",state).percent,5);
 assert.ok(!/retard|obligation quotidienne/i.test(Core.advice(state,day,"methode").text));
 assert.equal(Core.validate({date:day,meals:4}).length>0,true);
