@@ -1,0 +1,39 @@
+{
+  "version": "3.1.0-dev",
+  "status": "development_not_production",
+  "theme": {
+    "white": 60,
+    "turquoise": 30,
+    "green": 10
+  },
+  "immutableLegacy": [
+    "index.html",
+    "ps4.html",
+    "desktop.html",
+    "mobile.html",
+    "progression_engine.js",
+    "data_sync.js",
+    "config.js"
+  ],
+  "cloud": {
+    "sheet": "1fAZ5vRVl7Kp8EcJResyie4KfhYz8NvlWhFoTgKSKHLI",
+    "sheetReadWriteTested": true,
+    "browserSyncLive": false
+  },
+  "curriculums": {
+    "maths": "inventory_pending",
+    "electronics": "inventory_pending",
+    "programming": "inventory_pending"
+  },
+  "jarvis": "task_inventory_pending",
+  "visuals": {
+    "dashboard": "approved_reference_locked",
+    "mobile": "approved_reference_locked",
+    "pixelMatchTested": false
+  },
+  "verification": {
+    "PS4Device": false,
+    "MacDevice": false,
+    "iPhone15Plus": false
+  }
+}
