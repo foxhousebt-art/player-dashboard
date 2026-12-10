@@ -1,0 +1,12 @@
+/* PS4 conservative renderer: no filters, videos or high-cost animations. Same data engine and panel placements. */
+body[data-view="ps4"]{background:#e5f8fc;font-family:Arial,Helvetica,sans-serif}
+body[data-view="ps4"] .hud-panel{box-shadow:0 1px 5px rgba(0,120,160,.12);background:#effcff;border-width:2px}
+body[data-view="ps4"] .xp-track>div{transition:none}
+body[data-view="ps4"] .avatar img{image-rendering:auto}
+body[data-view="ps4"] .dashboard{max-width:1600px;gap:6px}
+body[data-view="ps4"] .topnav{box-shadow:none}
+body[data-view="ps4"] .toplinks span{background:#dffaff}
+body[data-view="ps4"] .toplinks span:first-child{background:#07c86e}
+body[data-view="ps4"] .spectrum{box-shadow:none}
+body[data-view="ps4"] .subject-row .skill{background:#f7fdff}
+@media (max-width:1050px){body[data-view="ps4"] .toplinks span{font-size:9px;padding:8px 3px}body[data-view="ps4"] .dashboard{font-size:12px}body[data-view="ps4"] .value-grid{font-size:12px}}
