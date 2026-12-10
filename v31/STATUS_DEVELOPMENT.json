@@ -1,0 +1,62 @@
+{
+  "version": "3.1.0-dev",
+  "status": "development_not_production",
+  "theme": {
+    "white": 60,
+    "turquoise": 30,
+    "green": 10
+  },
+  "immutableLegacy": [
+    "index.html",
+    "ps4.html",
+    "desktop.html",
+    "mobile.html",
+    "progression_engine.js",
+    "data_sync.js",
+    "config.js"
+  ],
+  "cloud": {
+    "sheet": "1fAZ5vRVl7Kp8EcJResyie4KfhYz8NvlWhFoTgKSKHLI",
+    "sheetReadWriteTested": true,
+    "browserSyncLive": false
+  },
+  "curriculums": {
+    "maths": "inventory_pending",
+    "electronics": "inventory_pending",
+    "programming": "inventory_pending"
+  },
+  "jarvis": "task_inventory_pending",
+  "visuals": {
+    "dashboard": "approved_reference_locked",
+    "mobile": "approved_reference_locked",
+    "pixelMatchTested": false
+  },
+  "verification": {
+    "PS4Device": false,
+    "MacDevice": false,
+    "iPhone15Plus": false
+  },
+  "updatedOn": "2026-12-10",
+  "git": {
+    "branch": "dev/player-v3.1",
+    "legacyMainUnchanged": true,
+    "codePublished": true
+  },
+  "implementation": {
+    "core": "first_implementation_committed",
+    "storage": "local_only_committed",
+    "desktop": "prototype_committed",
+    "mobile": "four_tabs_prototype_committed",
+    "ps4": "unverified_prototype_committed",
+    "tests": "added_not_executed_in_GitHub",
+    "approvedImages": "not_yet_embedded_in_GitHub_branch_temporary_svg_art_only"
+  },
+  "nextChecks": [
+    "execute Node tests from this branch",
+    "integrate original approved reference images",
+    "build authenticated independent Apps Script/Google Sheets bridge",
+    "complete course and Jarvis verified manifests",
+    "pixel review against approved visuals",
+    "physical PS4/iPhone/Mac testing"
+  ]
+}

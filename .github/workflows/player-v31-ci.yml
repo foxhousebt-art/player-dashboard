@@ -1,0 +1,20 @@
+name: PLAYER V3.1 — validation du moteur
+on:
+  push:
+    branches:
+      - 'dev/player-v3.1'
+  pull_request:
+    branches:
+      - main
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tester le moteur V3.1
+        run: node v31/tests/core.test.js
