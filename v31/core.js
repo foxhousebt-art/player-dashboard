@@ -3,7 +3,7 @@
 "use strict";
 var SETTINGS={income:1950,fixed:170,livret:200,insuranceMin:500,insuranceBonus:700,checkingMin:200,checkingBonus:350,foodFuelReference:600,readingGoal:10,sportGoal:4};
 var MODULES=[["architecture","Architecture",20],["ai_voice","IA / Voix",25],["vision","Vision",15],["memory","Mémoire",10],["automation","Automatisation",15],["home","Maison",5],["integration","Intégration",10]];
-function empty(){return {entries:{},learningCatalog:[],learningProgress:[],jarvisTasks:[],financeMovements:[],adviceFeedback:[],settings:{}}}
+function empty(){return {entries:{},learningCatalog:[],learningProgress:[],jarvisTasks:[],financeMovements:[],adviceFeedback:[],settings:{},curriculumManifests:{},jarvisManifestValidated:false}}
 function num(v){var z=Number(v);return v===null||v===""||!isFinite(z)?0:z}
 function present(v){return v!==null&&v!==""&&typeof v!=="undefined"}
 function dateNow(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
@@ -13,10 +13,10 @@ function uniqueRows(rows,id){var map={},ids=[];(rows||[]).forEach(function(r){if
 function course(subject,s){var catalog=(s.learningCatalog||[]).filter(function(x){return x.subject===subject&&x.enabled!==false}),last={},total=0,completed=0,next=null;
  uniqueRows(s.learningProgress||[],"eventId").forEach(function(e){if(e.catalogId)last[e.catalogId]=e.status});
  catalog.forEach(function(u){var w=Math.max(0,num(u.weight));total+=w;if(last[u.catalogId]==="validated")completed+=w;else if(!next)next=u.title});
- return {known:total>0,percent:total>0?Math.round(completed/total*1000)/10:null,next:next,total:total,completed:completed}};
+ var manifest=(s.curriculumManifests||{})[subject],complete=!!(manifest&&manifest.status==="validated"&&catalog.length&&manifest.version===catalog[0].catalogVersion&&catalog.every(function(u){return u.catalogVersion===manifest.version})&&(!present(manifest.totalWeight)||Number(manifest.totalWeight)===total));return {known:complete,percent:complete&&total>0?Math.round(completed/total*1000)/10:null,next:next,total:total,completed:completed}};
 function jarvis(s){var tasks=uniqueRows(s.jarvisTasks||[],"taskId"),results=[],known=true,weighted=0;
  MODULES.forEach(function(m){var set=tasks.filter(function(t){return t.moduleId===m[0]}),total=0,done=0;set.forEach(function(t){var w=Math.max(0,num(t.weight));total+=w;if(t.status==="validated")done+=w});var p=total>0?100*done/total:null;if(p===null)known=false;else weighted+=p*m[2]/100;results.push({id:m[0],label:m[1],percent:p,weight:m[2]})});
- return {known:known,percent:known?Math.round(weighted*10)/10:null,modules:results}};
+ known=known&&s.jarvisManifestValidated===true;return {known:known,percent:known?Math.round(weighted*10)/10:null,modules:results}};
 function finance(s,day){var opt=Object.assign({},SETTINGS,s.settings||{}),month=day.slice(0,7),spent=0;
  Object.keys(s.entries||{}).forEach(function(k){if(k.slice(0,7)===month){var e=s.entries[k];spent+=num(e.groceries)+num(e.fuel)+num(e.pleasure)+num(e.other)}});
  var movements=(s.financeMovements||[]).filter(function(m){return String(m.date||"").slice(0,7)===month}),av=0,current=null;
