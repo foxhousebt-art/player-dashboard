@@ -1,0 +1,2 @@
+# Learning increment 02
+Distinguish current in_progress, first to_review and first incomplete chapter. Keep weighted completion exclusively validated. Reject cyclic prerequisites in Sheets snapshots. No personal assessment data in GitHub. Electronic curriculum revision 1.2 retains original chapter IDs and weights, with explicit prerequisite corrections and historical review statuses. Original archive remains unchanged in private Drive. Live authenticated browser sync remains pending.

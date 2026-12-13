@@ -82,3 +82,11 @@ assert.throws(()=>Core.learningSnapshot(imported,cr,er.concat([["EV3","UNKNOWN",
 assert.equal(Core.course("electronics",imported).percent,null);
 assert.equal(Core.course("maths",Core.learningSnapshot(imported,cr,er,[sh])).percent,null);
 console.log("PASS V3.1 learning snapshot: exact decimal progress, manifests, idempotency, null dates, zero invented XP");
+
+const pending=Core.learningSnapshot(Core.empty(),cr,[eh,["R1","T1","maths","to_review","","","test","",""],["R2","T2","maths","in_progress","","","test","",""]],sr);
+assert.equal(Core.course("maths",pending).percent,0);
+assert.equal(Core.course("maths",pending).current,"Suivant");
+assert.equal(Core.course("maths",pending).review,"Premier");
+assert.equal(Core.course("maths",pending).next,"Premier");
+const cyclic=cr.map(r=>r.slice());cyclic[1][7]='["T2"]';assert.throws(()=>Core.learningSnapshot(Core.empty(),cyclic,er,sr),/circulaire/);
+console.log("PASS V3.1 course active/review separation and cycle detection");
