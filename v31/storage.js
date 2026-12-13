@@ -6,9 +6,10 @@ function save(s){localStorage.setItem(KEY,JSON.stringify(s));return s}
 function saveDay(data){var errors=Core.validate(data);if(errors.length)throw Error(errors.join(", "));var s=state(),before=s.entries[data.date]||{};s.entries[data.date]=Object.assign({},before,data,{entryId:"day:"+data.date,updatedAt:new Date().toISOString()});return save(s)}
 function deleteDay(date){var s=state();delete s.entries[date];return save(s)}
 function upsert(collection,id,item){var s=state(),rows=s[collection]||[],index=-1;for(var i=0;i<rows.length;i++)if(rows[i][id]===item[id])index=i;if(!item[id])throw Error(id+" manquant");if(index<0)rows.push(item);else rows[index]=Object.assign({},rows[index],item);s[collection]=rows;return save(s)}
+function applyLearningSnapshot(catalogRows,progressRows,settingsRows){return save(Core.learningSnapshot(state(),catalogRows,progressRows,settingsRows))}
 function addLesson(x){return upsert("learningProgress","eventId",x)}
 function addTask(x){return upsert("jarvisTasks","taskId",x)}
 function addMovement(x){return upsert("financeMovements","transactionId",x)}
 function addFeedback(x){return upsert("adviceFeedback","adviceId",x)}
-root.PlayerStore31={key:KEY,load:state,save:save,saveDay:saveDay,deleteDay:deleteDay,addLesson:addLesson,addTask:addTask,addMovement:addMovement,addFeedback:addFeedback,isCloudConnected:function(){return false}};
+root.PlayerStore31={key:KEY,load:state,save:save,saveDay:saveDay,deleteDay:deleteDay,applyLearningSnapshot:applyLearningSnapshot,addLesson:addLesson,addTask:addTask,addMovement:addMovement,addFeedback:addFeedback,isCloudConnected:function(){return false}};
 })(window);
