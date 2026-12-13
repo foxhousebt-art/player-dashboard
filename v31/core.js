@@ -31,9 +31,23 @@ function learningSnapshot(s,catalogRows,progressRows,settingsRows){
  Object.keys(manifests).forEach(function(subject){if(manifests[subject].status==="validated"&&!course(subject,nextState).known)throw Error("Catalogue incomplet ou incohérent: "+subject)});
  return nextState;
 }
-function jarvis(s){var tasks=uniqueRows(s.jarvisTasks||[],"taskId"),results=[],known=true,weighted=0;
- MODULES.forEach(function(m){var set=tasks.filter(function(t){return t.moduleId===m[0]}),total=0,done=0;set.forEach(function(t){var w=Math.max(0,num(t.weight));total+=w;if(t.status==="validated")done+=w});var p=total>0?100*done/total:null;if(p===null)known=false;else weighted+=p*m[2]/100;results.push({id:m[0],label:m[1],percent:p,weight:m[2]})});
- known=known&&s.jarvisManifestValidated===true;return {known:known,percent:known?Math.round(weighted*10)/10:null,modules:results}};
+function jarvis(s){
+ var tasks=s.jarvisTasks||[],manifest=s.jarvisManifest,results=[],known=!!(manifest&&manifest.status==="validated"&&manifest.version==="1.2"),weighted=0,seen=Object.create(null),engaged=0;
+ var allowed=["planned","in_progress","implemented","testing","blocked","validated","regression","to_revalidate"];
+ tasks.forEach(function(t){if(!t.taskId||seen[t.taskId]||!MODULES.some(function(m){return m[0]===t.moduleId})||!isFinite(Number(t.weight))||Number(t.weight)<=0||allowed.indexOf(t.status)<0)known=false;seen[t.taskId]=true;if(t.status!=="planned")engaged++;if(t.status==="validated"&&(!t.validatedAt||!t.source))known=false});
+ if(!manifest||manifest.taskCount!==tasks.length||!Array.isArray(manifest.modules)||manifest.modules.length!==7)known=false;
+ MODULES.forEach(function(m){var set=tasks.filter(function(t){return t.moduleId===m[0]}),total=0,done=0;set.forEach(function(t){var w=Number(t.weight);total+=w;if(t.status==="validated")done+=w});var expected=manifest&&manifest.modules&&manifest.modules.filter(function(x){return x.moduleId===m[0]});if(!expected||expected.length!==1||expected[0].moduleWeight!==m[2]||expected[0].taskCount!==set.length||expected[0].totalTaskWeight!==total||!Array.isArray(expected[0].taskIds)||expected[0].taskIds.length!==set.length||set.some(function(t){return expected[0].taskIds.indexOf(t.taskId)<0})||!total)known=false;var p=total>0?100*done/total:null;if(p!==null)weighted+=p*m[2]/100;results.push({id:m[0],label:m[1],percent:p,weight:m[2]})});
+ if(!known)results.forEach(function(m){m.percent=null});
+ return {known:known,percent:known?Math.round(weighted*100)/100:null,engagedPercent:known?Math.round(engaged/tasks.length*10000)/100:null,modules:results};
+}
+function jarvisSnapshot(s,taskRows,manifest,events){
+ var header=["taskId","moduleId","title","weight","status","validatedAt","source","updatedAt"];if(!Array.isArray(taskRows)||!taskRows.length||header.some(function(k,i){return taskRows[0][i]!==k}))throw Error("Colonnes JarvisTasks invalides");
+ var tasks=taskRows.slice(1).map(function(row){var t={};header.forEach(function(k,i){t[k]=present(row[i])?row[i]:null});return t});
+ if(!Array.isArray(events))throw Error("Historique JARVIS absent");var ids=Object.create(null),latest=Object.create(null);
+ events.forEach(function(e){if(!e.eventId||ids[e.eventId]||!tasks.some(function(t){return t.taskId===e.taskId&&t.moduleId===e.moduleId})||!Array.isArray(e.evidenceIds))throw Error("Événement JARVIS invalide");ids[e.eventId]=true;latest[e.taskId]=e});
+ tasks.forEach(function(t){var e=latest[t.taskId];if(t.status!=="planned"&&(!e||e.status!==t.status))throw Error("Statut sans événement: "+t.taskId);if(t.status==="validated"&&(!e||!e.testedVersion||!e.evidenceIds.length||!e.validatedAt||e.validatedAt!==t.validatedAt))throw Error("Preuves de validation absentes: "+t.taskId)});
+ var out=Object.assign(empty(),s||{},{jarvisTasks:tasks,jarvisManifest:manifest,jarvisEvents:events,jarvisManifestValidated:true});if(!jarvis(out).known)throw Error("Manifeste JARVIS incomplet");return out;
+}
 function finance(s,day){
  var opt=Object.assign({},SETTINGS,s.settings||{}),month=day.slice(0,7),monthly=(s.financeMonths||{})[month]||{},spent=0,hasExpenses=false;
  // Never allow stale V3.0 settings to restore superseded targets.
@@ -66,6 +80,6 @@ function advice(s,day,mode){var f=finance(s,day),e=(s.entries||{})[day],score=nu
  if(score!==null&&score<80)return {domain:"nutrition",confidence:confidence,text:num(e.meals)/3<num(e.water)?"Travailler en priorité la conformité des repas.":"Travailler en priorité l'hydratation."};
  return {domain:mode==="priorite"?"priorité":"organisation",confidence:confidence,text:"Pas d'urgence démontrée. Les cours restent libres et ne subissent aucune pénalité pour une pause."}};
 function validate(e){var errors=[];if(!e||!/^\d{4}-\d{2}-\d{2}$/.test(e.date||""))errors.push("date invalide");["pages","sportMinutes","mathsMinutes","electronicsMinutes","programmingMinutes","meals","water","groceries","fuel","pleasure","other","jarvisMinutes"].forEach(function(k){if(present(e[k])&&(!isFinite(Number(e[k]))||Number(e[k])<0))errors.push(k+" invalide")});if(present(e.meals)&&(Number(e.meals)>3||Math.floor(Number(e.meals))!==Number(e.meals)))errors.push("repas hors intervalle 0–3");return errors}
-var api={settings:SETTINGS,modules:MODULES,empty:empty,now:dateNow,level:threshold,nutrition:nutrition,course:course,learningSnapshot:learningSnapshot,jarvis:jarvis,finance:finance,progress:progress,advice:advice,validate:validate};
+var api={settings:SETTINGS,modules:MODULES,empty:empty,now:dateNow,level:threshold,nutrition:nutrition,course:course,learningSnapshot:learningSnapshot,jarvis:jarvis,jarvisSnapshot:jarvisSnapshot,finance:finance,progress:progress,advice:advice,validate:validate};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;root.PlayerCore31=api;
 })(typeof window!=="undefined"?window:typeof global!=="undefined"?global:this);

@@ -90,3 +90,9 @@ assert.equal(Core.course("maths",pending).review,"Premier");
 assert.equal(Core.course("maths",pending).next,"Premier");
 const cyclic=cr.map(r=>r.slice());cyclic[1][7]='["T2"]';assert.throws(()=>Core.learningSnapshot(Core.empty(),cyclic,er,sr),/circulaire/);
 console.log("PASS V3.1 course active/review separation and cycle detection");
+
+const jh=["taskId","moduleId","title","weight","status","validatedAt","source","updatedAt"];
+const jr=[jh].concat(Core.modules.map((m,i)=>["J"+i,m[0],m[1],1,"planned",null,"test",null]));
+const jm={status:"validated",version:"1.2",taskCount:7,modules:Core.modules.map((m,i)=>({moduleId:m[0],moduleWeight:m[2],taskCount:1,totalTaskWeight:1,taskIds:["J"+i]}))};
+const js=Core.jarvisSnapshot(Core.empty(),jr,jm,[]);assert.equal(Core.jarvis(js).percent,0);assert.throws(()=>Core.jarvisSnapshot(js,jr.slice(0,-1),jm,[]));assert.throws(()=>Core.jarvisSnapshot(js,jr.concat([jr[1]]),jm,[]));
+const jv=jr.map(r=>r.slice());jv[1][4]="validated";jv[1][5]="2026-12-13";const je={eventId:"E-J1",taskId:"J0",moduleId:"architecture",status:"validated",testedVersion:"test",validatedAt:"2026-12-13",evidenceIds:["proof"]};assert.throws(()=>Core.jarvisSnapshot(js,jv,jm,[]));const jvalid=Core.jarvisSnapshot(js,jv,jm,[je]);assert.equal(Core.jarvis(jvalid).percent,20);jv[1][4]="regression";jv[1][5]=null;const jreg=Core.jarvisSnapshot(jvalid,jv,jm,[je,{eventId:"E-J2",taskId:"J0",moduleId:"architecture",status:"regression",evidenceIds:["failure"]}]);assert.equal(Core.jarvis(jreg).percent,0);assert.equal(jreg.jarvisEvents.length,2);assert.equal(Core.jarvis(jreg).engagedPercent,14.29);
