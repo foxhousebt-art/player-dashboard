@@ -1,0 +1,63 @@
+{
+  "version": "3.1.0-dev",
+  "status": "development_not_production",
+  "theme": {
+    "white": 60,
+    "turquoise": 30,
+    "green": 10
+  },
+  "immutableLegacy": [
+    "index.html",
+    "ps4.html",
+    "desktop.html",
+    "mobile.html",
+    "progression_engine.js",
+    "data_sync.js",
+    "config.js"
+  ],
+  "cloud": {
+    "sheet": "1fAZ5vRVl7Kp8EcJResyie4KfhYz8NvlWhFoTgKSKHLI",
+    "sheetReadWriteTested": true,
+    "browserSyncLive": false,
+    "syncVersion": "1.0-increment-01",
+    "authGateway": "owner_only_readonly_source_ready_deployment_pending"
+  },
+  "curriculums": {
+    "maths": "approved_1.1",
+    "electronics": "approved_1.2",
+    "programming": "approved_1.2"
+  },
+  "jarvis": "approved_1.2",
+  "visuals": {
+    "dashboard": "approved_reference_locked",
+    "mobile": "approved_reference_locked",
+    "pixelMatchTested": false
+  },
+  "verification": {
+    "PS4Device": false,
+    "MacDevice": false,
+    "iPhone15Plus": false
+  },
+  "updatedOn": "2026-12-14",
+  "git": {
+    "branch": "dev/player-v3.1",
+    "legacyMainUnchanged": true,
+    "codePublished": true
+  },
+  "implementation": {
+    "core": "first_implementation_committed",
+    "storage": "local_daily_entries_with_validated_remote_progress_import",
+    "desktop": "prototype_committed",
+    "mobile": "four_tabs_prototype_committed",
+    "ps4": "unverified_prototype_committed",
+    "tests": "sync_ci_requested_not_yet_certified",
+    "approvedImages": "not_yet_embedded_in_GitHub_branch_temporary_svg_art_only"
+  },
+  "nextChecks": [
+    "deploy separate owner-only Apps Script with readonly scope",
+    "test denied account and authorized account on physical devices",
+    "certify real PPL DEV event and readback",
+    "design conflict-safe daily-entry writes and reconciliation before enabling",
+    "complete remaining roadmap and visual/device acceptance"
+  ]
+}

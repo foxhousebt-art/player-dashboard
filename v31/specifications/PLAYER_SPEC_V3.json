@@ -1,0 +1,402 @@
+{
+  "version": "3.1",
+  "approved": "2026-12-13",
+  "branch": "dev/player-v3.1",
+  "production": "main: do not modify or merge before acceptance",
+  "design": {
+    "palette": {
+      "white": 60,
+      "turquoise": 30,
+      "green": 10
+    },
+    "references": [
+      "REF_G01_GLOBAL.webp",
+      "REF_G02_DESKTOP.webp"
+    ],
+    "sameLayout": [
+      "Mac",
+      "PS4"
+    ],
+    "mobileTabs": [
+      "Aujourd’hui",
+      "Finances",
+      "JARVIS",
+      "Historique"
+    ],
+    "quote": {
+      "editable": true,
+      "persist": true,
+      "sync": true,
+      "fixedPanel": true,
+      "adaptiveTypography": true,
+      "xp": 0
+    },
+    "avatar": {
+      "style": "Metal Slug",
+      "idle": true,
+      "levelUp": true,
+      "ps4": "H.264",
+      "ranks": [
+        [
+          1,
+          "Recrue"
+        ],
+        [
+          5,
+          "Déterminé"
+        ],
+        [
+          10,
+          "Combattant"
+        ],
+        [
+          17,
+          "Aguerri"
+        ],
+        [
+          20,
+          "Vétéran"
+        ],
+        [
+          35,
+          "Élite"
+        ],
+        [
+          50,
+          "Maître"
+        ],
+        [
+          62,
+          "Maître supérieur"
+        ],
+        [
+          75,
+          "Ascendant"
+        ],
+        [
+          84,
+          "Ascendant II"
+        ],
+        [
+          95,
+          "Pré-transcendant"
+        ],
+        [
+          100,
+          "Transcendant"
+        ]
+      ]
+    }
+  },
+  "progression": {
+    "maxLevel": 100,
+    "firstStepXp": 120,
+    "incrementXp": 10,
+    "reading": {
+      "dailyPages": 10,
+      "xpPerPage": 1,
+      "penalty": 0
+    },
+    "sport": {
+      "weeklyGoal": 4,
+      "xpPerSession": 40,
+      "weeklyAdjustment": [
+        -40,
+        -40,
+        -40,
+        -40,
+        40,
+        60,
+        80,
+        120
+      ],
+      "requireClosedConfirmedWeek": true
+    },
+    "courses": {
+      "subjects": [
+        "maths",
+        "electronics",
+        "programming"
+      ],
+      "xpPerFull30Minutes": 20,
+      "durationOptional": true,
+      "noDailyGoal": true,
+      "noPausePenalty": true,
+      "progress": "validated weighted items / complete versioned catalogue",
+      "mastery": [
+        "À revoir",
+        "Correct",
+        "Maîtrisé"
+      ],
+      "sessionTypes": {
+        "maths": [
+          "cours",
+          "exercices",
+          "révision"
+        ],
+        "electronics": [
+          "cours",
+          "exercices",
+          "pratique"
+        ],
+        "programming": [
+          "cours",
+          "exercices",
+          "projet"
+        ]
+      },
+      "neverInventDuration": true
+    },
+    "difficulty": {
+      "focusIsSelector": true,
+      "noRetroactiveChanges": true,
+      "modes": [
+        [
+          "Explorateur",
+          1.08,
+          0.45,
+          3,
+          15
+        ],
+        [
+          "Engagé",
+          1.04,
+          0.75,
+          2,
+          20
+        ],
+        [
+          "Discipliné",
+          1,
+          1,
+          1,
+          25
+        ],
+        [
+          "Impitoyable",
+          1,
+          1.35,
+          0,
+          35
+        ]
+      ],
+      "columns": [
+        "name",
+        "reward",
+        "penalty",
+        "graceDays",
+        "comebackBase"
+      ]
+    },
+    "perfectDay": {
+      "baseXp": 50,
+      "scaled": true,
+      "excludeOptionalCourses": true
+    },
+    "perfectWeek": {
+      "baseXp": 100,
+      "scaled": true,
+      "requiredEngagementDays": 6,
+      "weeklySportGoal": true
+    },
+    "recovery": {
+      "daysPerWeek": 1,
+      "default": "Sunday",
+      "selectable": true
+    },
+    "comeback": {
+      "enabled": true,
+      "exactTriggerPending": true
+    },
+    "removed": [
+      "work",
+      "cigarette"
+    ]
+  },
+  "finance": {
+    "referenceSalary": 1950,
+    "salaryMonthlyEditable": true,
+    "fixedCharges": 170,
+    "livretASeparate": 200,
+    "insurance": {
+      "minimum": 300,
+      "target": 400,
+      "bonusInclusive": 500
+    },
+    "checking": {
+      "minimum": 200,
+      "bonusInclusive": 350
+    },
+    "foodFuelReference": 600,
+    "allocation": "keep chosen checking reserve, allocate surplus to insurance at month close",
+    "categories": [
+      "groceries",
+      "fuel",
+      "pleasure",
+      "other"
+    ],
+    "actualCloseRequired": true,
+    "bonusXp": null,
+    "avoidDoubleCountingTransfers": true,
+    "openingBalanceSeparate": true,
+    "dailyBudget": "remaining variable budget / remaining days"
+  },
+  "nutrition": {
+    "meals": 3,
+    "waterLiters": 1,
+    "weights": [
+      0.7,
+      0.3
+    ],
+    "cap": 100,
+    "missing": null
+  },
+  "jarvis": {
+    "modules": [
+      [
+        "architecture",
+        20
+      ],
+      [
+        "ai_voice",
+        25
+      ],
+      [
+        "vision",
+        15
+      ],
+      [
+        "memory",
+        10
+      ],
+      [
+        "automation",
+        15
+      ],
+      [
+        "home",
+        5
+      ],
+      [
+        "integration",
+        10
+      ]
+    ],
+    "weightedValidatedTasks": true,
+    "completeManifestRequired": true,
+    "manualCorrection": true
+  },
+  "profile": [
+    "discipline",
+    "organisation",
+    "progression",
+    "equilibre"
+  ],
+  "analysis": {
+    "windows": [
+      1,
+      7,
+      14,
+      30
+    ],
+    "priorityWeights": {
+      "deficit": 35,
+      "irregularity": 25,
+      "negativeTrend": 20,
+      "delay": 10,
+      "strategicImportance": 10
+    },
+    "coursesExcludeAbsenceIrregularityAndDelay": true,
+    "renormalizeApplicableWeights": true,
+    "diagnostics": [
+      "time",
+      "method",
+      "irregularity",
+      "overload"
+    ],
+    "methodMinSessions": 3,
+    "methodReviewRate": 0.5,
+    "irregularityBelow": 0.7,
+    "negativeTrendPoints": 15,
+    "requireEvidenceForTimeAndOverload": true,
+    "confidence": [
+      [
+        0,
+        3,
+        "observation"
+      ],
+      [
+        4,
+        6,
+        "prudente"
+      ],
+      [
+        7,
+        20,
+        "hebdomadaire"
+      ],
+      [
+        21,
+        null,
+        "tendance"
+      ]
+    ],
+    "modes": [
+      "organisation",
+      "methode",
+      "priorite"
+    ],
+    "feedback": [
+      "apply",
+      "later",
+      "not_relevant"
+    ],
+    "reviewAfterDays": 7
+  },
+  "history": {
+    "filters": [
+      "7 jours",
+      "30 jours",
+      "Tout",
+      "Réussites",
+      "À améliorer"
+    ],
+    "metrics": [
+      "success rate",
+      "previous period change",
+      "best domain",
+      "improvement domain",
+      "regularity",
+      "balance",
+      "weekly curve"
+    ],
+    "editRecompute": true,
+    "noDoubleXp": true
+  },
+  "sync": {
+    "singleCore": true,
+    "authenticated": true,
+    "store": "isolated Google Sheets / Apps Script",
+    "uniqueEvents": true,
+    "conflictHandling": true,
+    "chatValidationEvents": true,
+    "unknownNotZero": true
+  },
+  "pendingImplementationDecisions": [
+    "XP rounding granularity",
+    "exact profile formulas",
+    "comeback trigger and escalation",
+    "perfect day finance trajectory criterion",
+    "week completeness criterion",
+    "quote length and minimum readable size",
+    "forecast future spending method",
+    "individual level thresholds"
+  ],
+  "vigilance": [
+    "original reference images and visual fidelity",
+    "authenticated cross-device sync",
+    "complete curricula and Jarvis manifests",
+    "physical Mac/iPhone 15 Plus/PS4 tests",
+    "historical continuity and versioned documentation"
+  ]
+}
