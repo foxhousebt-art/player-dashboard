@@ -18,3 +18,6 @@ jobs:
           node-version: '22'
       - name: Tester le moteur V3.1
         run: node v31/tests/core.test.js
+
+      - name: Tester PLAYER SYNC V1.0
+        run: node v31/tests/sync.test.js
