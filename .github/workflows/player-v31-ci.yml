@@ -21,3 +21,13 @@ jobs:
 
       - name: Tester PLAYER SYNC V1.0
         run: node v31/tests/sync.test.js
+
+      - name: Tester la passerelle privée (services simulés)
+        run: node v31/tests/sync-server.test.js
+      - name: Vérifier le bundle privé
+        run: node v31/apps-script/build.js --check
+      - name: Vérifier la syntaxe des interfaces
+        run: |
+          node --check v31/storage.js
+          node --check v31/ui.js
+          node --check v31/sync-browser.js

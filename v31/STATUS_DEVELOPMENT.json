@@ -18,14 +18,16 @@
   "cloud": {
     "sheet": "1fAZ5vRVl7Kp8EcJResyie4KfhYz8NvlWhFoTgKSKHLI",
     "sheetReadWriteTested": true,
-    "browserSyncLive": false
+    "browserSyncLive": false,
+    "syncVersion": "1.0-increment-01",
+    "authGateway": "owner_only_readonly_source_ready_deployment_pending"
   },
   "curriculums": {
-    "maths": "inventory_pending",
-    "electronics": "inventory_pending",
-    "programming": "inventory_pending"
+    "maths": "approved_1.1",
+    "electronics": "approved_1.2",
+    "programming": "approved_1.2"
   },
-  "jarvis": "task_inventory_pending",
+  "jarvis": "approved_1.2",
   "visuals": {
     "dashboard": "approved_reference_locked",
     "mobile": "approved_reference_locked",
@@ -36,7 +38,7 @@
     "MacDevice": false,
     "iPhone15Plus": false
   },
-  "updatedOn": "2026-12-10",
+  "updatedOn": "2026-12-14",
   "git": {
     "branch": "dev/player-v3.1",
     "legacyMainUnchanged": true,
@@ -44,19 +46,18 @@
   },
   "implementation": {
     "core": "first_implementation_committed",
-    "storage": "local_only_committed",
+    "storage": "local_daily_entries_with_validated_remote_progress_import",
     "desktop": "prototype_committed",
     "mobile": "four_tabs_prototype_committed",
     "ps4": "unverified_prototype_committed",
-    "tests": "added_not_executed_in_GitHub",
+    "tests": "sync_ci_requested_not_yet_certified",
     "approvedImages": "not_yet_embedded_in_GitHub_branch_temporary_svg_art_only"
   },
   "nextChecks": [
-    "execute Node tests from this branch",
-    "integrate original approved reference images",
-    "build authenticated independent Apps Script/Google Sheets bridge",
-    "complete course and Jarvis verified manifests",
-    "pixel review against approved visuals",
-    "physical PS4/iPhone/Mac testing"
+    "deploy separate owner-only Apps Script with readonly scope",
+    "test denied account and authorized account on physical devices",
+    "certify real PPL DEV event and readback",
+    "design conflict-safe daily-entry writes and reconciliation before enabling",
+    "complete remaining roadmap and visual/device acceptance"
   ]
 }
